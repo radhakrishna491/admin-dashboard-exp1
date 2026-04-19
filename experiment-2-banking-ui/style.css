@@ -1,0 +1,610 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+ 
+:root {
+  --bg:          #0a0e1a;
+  --surface:     #111827;
+  --surface-2:   #1a2236;
+  --border:      #1e2d45;
+  --gold:        #c9a84c;
+  --gold-light:  #e8c96e;
+  --green:       #2ecc71;
+  --red:         #e74c3c;
+  --text:        #e8eaf0;
+  --text-muted:  #7a8599;
+  --radius:      14px;
+  --shadow:      0 8px 32px rgba(0,0,0,0.4);
+}
+ 
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+ 
+/* =========================================
+   NAVBAR
+   ========================================= */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+ 
+/* Brand / Logo */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+ 
+.logo {
+  width: 46px;
+  height: 46px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: #0a0e1a;
+  letter-spacing: 1px;
+}
+ 
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+ 
+.bank-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.3px;
+}
+ 
+.tagline {
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+ 
+/* User Info */
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+ 
+.avatar {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 13px;
+  color: #0a0e1a;
+}
+ 
+.user-details {
+  display: flex;
+  flex-direction: column;
+}
+ 
+.user-name {
+  font-weight: 500;
+  font-size: 14px;
+}
+ 
+.account-no {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+ 
+/* =========================================
+   DASHBOARD LAYOUT
+   ========================================= */
+.dashboard {
+  flex: 1;
+  max-width: 900px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+ 
+/* =========================================
+   BALANCE CARD
+   ========================================= */
+.balance-card {
+  background: linear-gradient(135deg, #0f1e38 0%, #162040 60%, #1a2850 100%);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 40px 44px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+ 
+/* decorative glow behind the card */
+.card-glow {
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 240px;
+  height: 240px;
+  background: radial-gradient(circle, rgba(201,168,76,0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+ 
+.balance-label {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+ 
+.balance-amount {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+ 
+.rupee {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px;
+  color: var(--gold-light);
+}
+ 
+#balance {
+  font-family: 'Playfair Display', serif;
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -1px;
+}
+ 
+.balance-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+ 
+.badge {
+  background: rgba(46,204,113,0.15);
+  color: var(--green);
+  border: 1px solid rgba(46,204,113,0.3);
+  padding: 3px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+ 
+/* =========================================
+   STATS ROW
+   ========================================= */
+.stats-row {
+  display: flex;
+  gap: 18px;
+}
+ 
+.stat-box {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transition: border-color 0.2s;
+}
+ 
+.stat-box:hover {
+  border-color: var(--gold);
+}
+ 
+.stat-icon {
+  font-size: 22px;
+  color: var(--green);
+  font-weight: 700;
+  min-width: 28px;
+  text-align: center;
+}
+ 
+.stat-icon.down   { color: var(--red); }
+.stat-icon.neutral { color: var(--gold); }
+ 
+.stat-box > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+ 
+.stat-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+ 
+.stat-value {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+}
+ 
+/* =========================================
+   TRANSACTION PANEL
+   ========================================= */
+.transaction-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px 36px;
+}
+ 
+.panel-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 24px;
+}
+ 
+/* Input Group */
+.input-group {
+  margin-bottom: 24px;
+}
+ 
+.input-group label {
+  display: block;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+ 
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+ 
+.input-wrapper:focus-within {
+  border-color: var(--gold);
+}
+ 
+.input-prefix {
+  padding: 0 16px;
+  font-size: 20px;
+  color: var(--gold);
+  font-family: 'Playfair Display', serif;
+  border-right: 1px solid var(--border);
+  line-height: 56px;
+}
+ 
+.input-wrapper input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 16px 18px;
+  font-size: 18px;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  font-weight: 500;
+}
+ 
+/* Remove number spin arrows */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+ 
+.input-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+ 
+/* Buttons */
+.btn-group {
+  display: flex;
+  gap: 16px;
+}
+ 
+.btn {
+  flex: 1;
+  padding: 16px 24px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  letter-spacing: 0.5px;
+  transition: all 0.2s ease;
+}
+ 
+.btn-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+ 
+.btn-deposit {
+  background: linear-gradient(135deg, #1a7a4a, #2ecc71);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(46,204,113,0.25);
+}
+ 
+.btn-deposit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(46,204,113,0.35);
+}
+ 
+.btn-withdraw {
+  background: linear-gradient(135deg, #8b1a1a, #e74c3c);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(231,76,60,0.25);
+}
+ 
+.btn-withdraw:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(231,76,60,0.35);
+}
+ 
+.btn:active {
+  transform: translateY(0);
+}
+ 
+/* Feedback */
+.feedback {
+  margin-top: 18px;
+  padding: 13px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  animation: fadeIn 0.3s ease;
+}
+ 
+.feedback.success {
+  background: rgba(46,204,113,0.12);
+  border: 1px solid rgba(46,204,113,0.35);
+  color: var(--green);
+}
+ 
+.feedback.error {
+  background: rgba(231,76,60,0.12);
+  border: 1px solid rgba(231,76,60,0.35);
+  color: var(--red);
+}
+ 
+.feedback.hidden {
+  display: none;
+}
+ 
+/* =========================================
+   HISTORY PANEL
+   ========================================= */
+.history-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px 36px;
+}
+ 
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+ 
+.clear-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 6px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+}
+ 
+.clear-btn:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+ 
+.history-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+ 
+/* Scrollbar styling */
+.history-list::-webkit-scrollbar { width: 4px; }
+.history-list::-webkit-scrollbar-track { background: var(--surface-2); border-radius: 4px; }
+.history-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+ 
+.empty-state {
+  color: var(--text-muted);
+  font-size: 14px;
+  padding: 20px 0;
+  text-align: center;
+}
+ 
+/* Each history item */
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  animation: fadeIn 0.3s ease;
+}
+ 
+.history-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+ 
+.history-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+ 
+.dot-deposit {
+  background: rgba(46,204,113,0.15);
+  color: var(--green);
+}
+ 
+.dot-withdraw {
+  background: rgba(231,76,60,0.15);
+  color: var(--red);
+}
+ 
+.history-type {
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: capitalize;
+}
+ 
+.history-time {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+ 
+.history-amount {
+  font-size: 16px;
+  font-weight: 700;
+  font-family: 'Playfair Display', serif;
+}
+ 
+.amount-deposit  { color: var(--green); }
+.amount-withdraw { color: var(--red); }
+ 
+/* =========================================
+   FOOTER
+   ========================================= */
+.footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  letter-spacing: 0.5px;
+}
+ 
+/* =========================================
+   ANIMATION
+   ========================================= */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+ 
+/* =========================================
+   RESPONSIVE — MEDIA QUERIES
+   ========================================= */
+ 
+/* Tablet (768px and below) */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 16px 20px;
+  }
+ 
+  .bank-name { font-size: 15px; }
+ 
+  .dashboard {
+    padding: 24px 16px;
+    gap: 20px;
+  }
+ 
+  .balance-card {
+    padding: 30px 28px;
+  }
+ 
+  #balance { font-size: 40px; }
+  .rupee   { font-size: 28px; }
+ 
+  .stats-row {
+    flex-direction: column;
+    gap: 12px;
+  }
+ 
+  .transaction-panel,
+  .history-panel {
+    padding: 24px 20px;
+  }
+ 
+  .btn-group {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+ 
+/* Mobile (480px and below) */
+@media (max-width: 480px) {
+  .tagline     { display: none; }
+  .user-details { display: none; }
+ 
+  .balance-card { padding: 24px 20px; }
+  #balance      { font-size: 32px; }
+  .rupee        { font-size: 22px; }
+ 
+  .panel-title  { font-size: 17px; }
+}
