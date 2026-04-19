@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SBI Banking Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+ 
+  <!-- Header / Navbar -->
+  <header class="navbar">
+    <div class="brand">
+      <div class="logo">SBI</div>
+      <div class="brand-text">
+        <span class="bank-name">State Bank of India</span>
+        <span class="tagline">With you — always</span>
+      </div>
+    </div>
+    <div class="user-info">
+      <div class="avatar">RS</div>
+      <div class="user-details">
+        <span class="user-name">Rahul Sharma</span>
+        <span class="account-no">Savings · 3721 XXXX</span>
+      </div>
+    </div>
+  </header>
+ 
+  <!-- Main Content -->
+  <main class="dashboard">
+ 
+    <!-- Balance Card -->
+    <section class="balance-card">
+      <div class="balance-label">Available Balance</div>
+      <div class="balance-amount">
+        <span class="rupee">₹</span>
+        <span id="balance">1,25,000.00</span>
+      </div>
+      <div class="balance-meta">
+        <span>Last updated: <strong id="last-updated">Just now</strong></span>
+        <span class="badge">Active</span>
+      </div>
+      <div class="card-glow"></div>
+    </section>
+ 
+    <!-- Quick Stats -->
+    <section class="stats-row">
+      <div class="stat-box">
+        <span class="stat-icon">↑</span>
+        <div>
+          <span class="stat-label">Total Deposited</span>
+          <span class="stat-value" id="total-deposit">₹0.00</span>
+        </div>
+      </div>
+      <div class="stat-box">
+        <span class="stat-icon down">↓</span>
+        <div>
+          <span class="stat-label">Total Withdrawn</span>
+          <span class="stat-value" id="total-withdraw">₹0.00</span>
+        </div>
+      </div>
+      <div class="stat-box">
+        <span class="stat-icon neutral">⟳</span>
+        <div>
+          <span class="stat-label">Transactions</span>
+          <span class="stat-value" id="txn-count">0</span>
+        </div>
+      </div>
+    </section>
+ 
+    <!-- Transaction Panel -->
+    <section class="transaction-panel">
+      <h2 class="panel-title">Make a Transaction</h2>
+ 
+      <!-- Amount Input -->
+      <div class="input-group">
+        <label for="amount">Enter Amount (₹)</label>
+        <div class="input-wrapper">
+          <span class="input-prefix">₹</span>
+          <input
+            type="number"
+            id="amount"
+            placeholder="0.00"
+            min="1"
+            step="0.01"
+          />
+        </div>
+        <p class="input-hint">Minimum transaction: ₹1</p>
+      </div>
+ 
+      <!-- Buttons -->
+      <div class="btn-group">
+        <button class="btn btn-deposit" onclick="deposit()">
+          <span class="btn-icon">＋</span> Deposit
+        </button>
+        <button class="btn btn-withdraw" onclick="withdraw()">
+          <span class="btn-icon">－</span> Withdraw
+        </button>
+      </div>
+ 
+      <!-- Feedback Message -->
+      <div id="feedback" class="feedback hidden"></div>
+    </section>
+ 
+    <!-- Transaction History -->
+    <section class="history-panel">
+      <div class="history-header">
+        <h2 class="panel-title">Transaction History</h2>
+        <button class="clear-btn" onclick="clearHistory()">Clear All</button>
+      </div>
+      <ul id="history-list" class="history-list">
+        <li class="empty-state">No transactions yet.</li>
+      </ul>
+    </section>
+ 
+  </main>
+ 
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© 2024 State Bank of India &nbsp;·&nbsp; All rights reserved &nbsp;·&nbsp; IFSC: SBIN0001234</p>
+  </footer>
+ 
+  <script src="script.js"></script>
+</body>
+</html>
