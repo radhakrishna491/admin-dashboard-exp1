@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Registration Form</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Decorative background blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <div class="page-wrapper">
+
+    <!-- ── Header ─────────────────────────────── -->
+    <header class="site-header">
+      <div class="institution">
+        <div class="inst-logo">🎓</div>
+        <div>
+          <p class="inst-name">National Institute of Technology</p>
+          <p class="inst-sub">Department of Computer Science</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── Form Card ───────────────────────────── -->
+    <main class="form-card">
+
+      <div class="card-header">
+        <h1 class="form-title">Student Registration</h1>
+        <p class="form-subtitle">
+          Fill in the details below to register. Fields marked
+          <span class="req">*</span> are required.
+        </p>
+      </div>
+
+      <form id="reg-form" novalidate>
+
+        <!-- Row 1: Full Name + Gender -->
+        <div class="form-row two-col">
+
+          <div class="field-group">
+            <label for="full-name">Full Name <span class="req">*</span></label>
+            <div class="input-wrap">
+              <span class="ico">👤</span>
+              <input
+                type="text"
+                id="full-name"
+                placeholder="e.g. Rahul Sharma"
+                required
+                minlength="3"
+                maxlength="60"
+                pattern="[A-Za-z\s]+"
+              />
+            </div>
+            <span class="hint">Letters and spaces only (3–60 characters)</span>
+            <span class="err" id="name-error">Please enter a valid full name.</span>
+          </div>
+
+          <div class="field-group">
+            <label for="gender">Gender <span class="req">*</span></label>
+            <div class="input-wrap select-wrap">
+              <span class="ico">⚥</span>
+              <select id="gender" required>
+                <option value="" disabled selected>Select gender</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+                <option value="prefer-not">Prefer not to say</option>
+              </select>
+            </div>
+            <span class="err" id="gender-error">Please select your gender.</span>
+          </div>
+        </div>
+
+        <!-- Row 2: Email + Phone -->
+        <div class="form-row two-col">
+
+          <div class="field-group">
+            <label for="email">Email Address <span class="req">*</span></label>
+            <div class="input-wrap">
+              <span class="ico">✉</span>
+              <input
+                type="email"
+                id="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+            <span class="hint">Use your college or personal email</span>
+            <span class="err" id="email-error">Enter a valid email address.</span>
+          </div>
+
+          <div class="field-group">
+            <label for="phone">Phone Number <span class="req">*</span></label>
+            <div class="input-wrap">
+              <span class="ico">📞</span>
+              <input
+                type="tel"
+                id="phone"
+                placeholder="10-digit mobile number"
+                required
+                pattern="[6-9][0-9]{9}"
+                maxlength="10"
+              />
+            </div>
+            <span class="hint">Indian number starting with 6–9</span>
+            <span class="err" id="phone-error">Enter a valid 10-digit Indian number.</span>
+          </div>
+        </div>
+
+        <!-- Row 3: Age + Date of Birth -->
+        <div class="form-row two-col">
+
+          <div class="field-group">
+            <label for="age">Age <span class="req">*</span></label>
+            <div class="input-wrap">
+              <span class="ico">🔢</span>
+              <input
+                type="number"
+                id="age"
+                placeholder="15 – 35"
+                required
+                min="15"
+                max="35"
+              />
+            </div>
+            <span class="hint">Must be between 15 and 35 years</span>
+            <span class="err" id="age-error">Age must be between 15 and 35.</span>
+          </div>
+
+          <div class="field-group">
+            <label for="dob">Date of Birth <span class="req">*</span></label>
+            <div class="input-wrap">
+              <span class="ico">📅</span>
+              <input
+                type="date"
+                id="dob"
+                required
+              />
+            </div>
+            <span class="err" id="dob-error">Please select your date of birth.</span>
+          </div>
+        </div>
+
+        <!-- Row 4: Course + Year -->
+        <div class="form-row two-col">
+
+          <div class="field-group">
+            <label for="course">Course <span class="req">*</span></label>
+            <div class="input-wrap select-wrap">
+              <span class="ico">🏫</span>
+              <select id="course" required>
+                <option value="" disabled selected>Select course</option>
+                <option>B.Tech</option>
+                <option>M.Tech</option>
+                <option>B.Sc</option>
+                <option>M.Sc</option>
+                <option>MBA</option>
+                <option>Ph.D</option>
+              </select>
+            </div>
+            <span class="err" id="course-error">Please select your course.</span>
+          </div>
+
+          <div class="field-group">
+            <label for="year">Year of Study <span class="req">*</span></label>
+            <div class="input-wrap select-wrap">
+              <span class="ico">📚</span>
+              <select id="year" required>
+                <option value="" disabled selected>Select year</option>
+                <option value="1">1st Year</option>
+                <option value="2">2nd Year</option>
+                <option value="3">3rd Year</option>
+                <option value="4">4th Year</option>
+              </select>
+            </div>
+            <span class="err" id="year-error">Please select your year.</span>
+          </div>
+        </div>
+
+        <!-- Row 5: Roll Number -->
+        <div class="form-row">
+          <div class="field-group">
+            <label for="roll">Roll Number <span class="req">*</span></label>
+            <div class="input-wrap">
+              <span class="ico">📋</span>
+              <input
+                type="text"
+                id="roll"
+                placeholder="e.g. 24BDA70219"
+                required
+                pattern="[A-Z]{3}[0-9]{7}"
+                maxlength="10"
+              />
+            </div>
+            <span class="hint">Format: 3 uppercase letters + 7 digits (e.g. 24BDA70219)</span>
+            <span class="err" id="roll-error">Enter valid roll number (e.g. 24BDA70219).</span>
+          </div>
+        </div>
+
+        <!-- Row 6: Address (optional) -->
+        <div class="form-row">
+          <div class="field-group">
+            <label for="address">Address <span class="optional">(optional)</span></label>
+            <div class="input-wrap textarea-wrap">
+              <textarea
+                id="address"
+                placeholder="Enter your current address"
+                rows="3"
+                maxlength="200"
+              ></textarea>
+            </div>
+            <span class="hint" id="addr-count">0 / 200 characters</span>
+          </div>
+        </div>
+
+        <!-- Row 7: Terms checkbox -->
+        <div class="form-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="terms" required />
+            <span class="checkbox-box"></span>
+            I agree to the <a href="#" class="link">Terms &amp; Conditions</a>
+            and <a href="#" class="link">Privacy Policy</a>.
+          </label>
+          <span class="err" id="terms-error">You must accept the terms to register.</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="btn-row">
+          <button type="button" class="btn btn-reset" onclick="resetForm()">↺ Reset</button>
+          <button type="submit" class="btn btn-submit">Register →</button>
+        </div>
+
+      </form>
+    </main>
+
+    <!-- ── Success Card (hidden by default) ──── -->
+    <div id="success-card" class="success-card hidden">
+      <div class="success-icon">✓</div>
+      <h2>Registration Successful!</h2>
+      <p id="success-msg">Welcome, Student!</p>
+      <p class="success-sub">Your details have been recorded. A confirmation will be sent to your email.</p>
+      <button class="btn btn-submit" onclick="registerAnother()">Register Another →</button>
+    </div>
+
+    <!-- ── Footer ──────────────────────────────── -->
+    <footer class="site-footer">
+      <p>© 2024 National Institute of Technology &nbsp;·&nbsp; Student Portal &nbsp;·&nbsp; v1.0</p>
+    </footer>
+
+  </div><!-- end .page-wrapper -->
+
+  <script src="script.js"></script>
+</body>
+</html>
