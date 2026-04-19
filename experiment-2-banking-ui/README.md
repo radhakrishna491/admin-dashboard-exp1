@@ -1,4 +1,4 @@
-# Experiment 1.1.2 – Responsive Banking UI
+# Experiment 2 – Responsive Banking UI
 
 ## Personal Information
 Name: Jiya 
