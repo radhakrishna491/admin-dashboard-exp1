@@ -1,4 +1,4 @@
-# Experiment 1 – Admin Dashboard
+# Experiment 3 – Admin Dashboard
 
 ## Personal Information
 Name: Jiya 
